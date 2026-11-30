@@ -2,6 +2,18 @@
 
 ---
 
+evolutia@fedora:~/Projects/zevo-scpu$ qemu-system-x86_64 \
+    -drive file=Debug/zevo_scpu.bin,format=raw,if=floppy,index=0 \
+    -m 512 \
+    -cpu host \
+    -enable-kvm \
+    -no-reboot \
+    -no-shutdown \
+    -serial file:Debug/serial.log \
+    -display gtk,zoom-to-fit=on
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ cat Debug/serial.log
 S0D1S1P3S2L664KMAIN_64
 

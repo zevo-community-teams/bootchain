@@ -201,6 +201,9 @@ evolutia@fedora:~/Projects/zevo-scpu$ sudo dd if=csrtos.iso of=/dev/sda bs=4M st
 0+1 records in
 0+1 records out
 2097152 bytes (2.1 MB, 2.0 MiB) copied, 0.265521 s, 7.9 MB/s
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ sudo qemu-system-x86_64 \
     -drive file=/dev/sda,format=raw,snapshot=on \
     -boot order=c \

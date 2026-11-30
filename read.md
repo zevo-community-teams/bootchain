@@ -2,6 +2,10 @@
 
 ---
 
+<h3>OBS: BUILDING ON FEDORA 43 WITHIN IDE ECLIPSE CDT</h3> 
+
+---
+
 make all 
 Building file: ../src/ring-boot/sources/zevo_scpu_stage00.c
 Invoking: GCC C Compiler

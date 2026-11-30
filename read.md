@@ -1,5 +1,12 @@
+```bash
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ cat Debug/serial.log
 S0D1S1P3S2L664KMAIN_64
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ qemu-system-x86_64 \
     -drive file=Debug/zevo_scpu.bin,format=raw,if=ide,index=0 \
     -m 512 \
@@ -9,8 +16,14 @@ evolutia@fedora:~/Projects/zevo-scpu$ qemu-system-x86_64 \
     -no-shutdown \
     -serial file:Debug/serial.log \
     -display gtk,zoom-to-fit=on
+    
+--- 
+
 evolutia@fedora:~/Projects/zevo-scpu$ cat Debug/serial.log
 S0D1S1P3S2L664KMAIN_64
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ mkdir -p iso_root/boot && \
 cp Debug/zevo_scpu.bin iso_root/boot/kernel.bin && \
 xorriso -as mkisofs \
@@ -25,7 +38,6 @@ xorriso -as mkisofs \
     -output csrtos.iso \
     iso_root/
 xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.
-
 Drive current: -outdev 'stdio:csrtos.iso'
 Media current: stdio file, overwriteable
 Media status : is blank
@@ -39,9 +51,10 @@ ISO image produced: 1024 sectors
 Written to medium : 1024 sectors at LBA 0
 Writing to 'stdio:csrtos.iso' completed successfully.
 
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ xorriso -indev csrtos.iso -boot_image any show_status
 xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.
-
 xorriso : NOTE : Loading ISO image tree from LBA 0
 xorriso : UPDATE :       3 nodes read in 1 seconds
 xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
@@ -92,9 +105,11 @@ Boot image settings for next commit:
 -boot_image any hfsplus_block_size=0
 -boot_image any apm_block_size=0
 ------------------------------------
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ xorriso -indev csrtos.iso -report_el_torito plain
 xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.
-
 xorriso : NOTE : Loading ISO image tree from LBA 0
 xorriso : UPDATE :       3 nodes read in 1 seconds
 xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
@@ -109,9 +124,11 @@ El Torito cat path : /boot/boot.catalog
 El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
 El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
 El Torito img path :   1  /boot/kernel.bin
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ xorriso -indev csrtos.iso -toc
 xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.
-
 xorriso : NOTE : Loading ISO image tree from LBA 0
 xorriso : UPDATE :       3 nodes read in 1 seconds
 xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
@@ -136,6 +153,9 @@ TOC layout   : Idx ,  sbsector ,       Size , Volume Id
 ISO session  :   1 ,         0 ,      1024s , CSRTOS
 Media summary: 1 session, 1024 data blocks, 2048k data,  395g free
 Media nwa    : 1024s
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ qemu-system-x86_64 \
     -drive file=csrtos.iso,format=raw,media=cdrom \
     -m 512 \
@@ -149,6 +169,9 @@ evolutia@fedora:~/Projects/zevo-scpu$ qemu-system-x86_64 \
     -d int,cpu_reset,in_asm,cpu,exec \
     -D Debug/qemude.log \
     -serial file:Debug/serial.log
+
+---
+
 evolutia@fedora:~/Projects/zevo-scpu$ lsblk
 NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
 sda           8:0    1   7.4G  0 disk 
@@ -159,6 +182,8 @@ nvme0n1     259:0    0 476.9G  0 disk
 ├─nvme0n1p2 259:2    0     1G  0 part /boot
 └─nvme0n1p3 259:3    0 475.4G  0 part /home
                                       /
+--- 
+
 evolutia@fedora:~/Projects/zevo-scpu$ sudo dd if=csrtos.iso of=/dev/sda bs=4M status=progress conv=fsync
 [sudo] password for evolutia: 
 0+1 records in
@@ -174,5 +199,12 @@ evolutia@fedora:~/Projects/zevo-scpu$ sudo qemu-system-x86_64 \
     -D Debug/qemude.log \
     -serial file:Debug/serial.log \
     -display gtk
-evolutia@fedora:~/Projects/zevo-scpu$ 
+
+---
+
+evolutia@fedora:~/Projects/zevo-scpu$
+
+---
+
+```
 

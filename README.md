@@ -1,4 +1,4 @@
-# The Nato Blue Heart Live on Gnu Sources Project
+# The Boot Chain on Gnu Sources Project
 
 ## Abstract
 

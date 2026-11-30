@@ -1,6 +1,14 @@
-# The Gnu Sources Blue Heart Chain Projects
+# The Gnu Sources Blue Student Heart Chain Projects
 
 https://github.com/user-attachments/assets/0d4fa4dc-c0ba-4860-8bcc-565902fd00b4
+
+---
+
+## Resenha Musical -  Milton Nascimento - Coração de Estudante 
+
+---
+
+<h3>https://www.youtube.com/watch?v=mhquwqxt6WE</h3>
 
 ---
 

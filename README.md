@@ -1,4 +1,4 @@
-# The Boot Chain on Gnu Sources Project
+# The El Torito No-Emulation Boot Chain Baremetal x86-64 system
 
 ## Abstract
 
